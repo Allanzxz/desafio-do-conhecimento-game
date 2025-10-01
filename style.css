@@ -1,0 +1,213 @@
+/* Base e Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #4e54c8, #8f94fb); /* Azul/Roxo vibrante */
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Containers e Layout */
+.container {
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 30px 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+h2 {
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    color: #f7d794; /* Amarelo para destaque */
+}
+
+/* Telas */
+.tela {
+    display: none;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.tela.ativo {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botões Gerais */
+button {
+    background-color: #f7d794; /* Amarelo */
+    color: #4e54c8;
+    border: none;
+    padding: 15px 30px;
+    margin: 10px 0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+button:hover {
+    background-color: #fce6a8;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Botão Principal - Jogar / Próximo Nível */
+#btn-jogar, #btn-proximo-nivel {
+    background-color: #00b894; /* Verde Vivo */
+    color: #fff;
+    font-size: 1.5em;
+    padding: 20px 50px;
+    margin-top: 20px;
+}
+
+#btn-jogar:hover, #btn-proximo-nivel:hover {
+    background-color: #00d3a6;
+}
+
+/* Tela Inicial */
+.aviso-nivel {
+    font-style: italic;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+
+/* Tela de Quiz e Transição */
+#progresso-pergunta {
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+#texto-pergunta {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.opcoes-resposta button {
+    width: 100%;
+    margin: 8px 0;
+    background-color: #fff;
+    color: #4e54c8;
+    font-weight: 500;
+}
+
+/* Feedback Visual (Acerto/Erro) */
+.resposta-correta {
+    background-color: #27ae60 !important; /* Verde */
+    color: #fff !important;
+}
+
+.resposta-errada {
+    background-color: #c0392b !important; /* Vermelho */
+    color: #fff !important;
+}
+
+#feedback-container {
+    margin: 15px 0;
+    font-size: 1.2em;
+    font-weight: 700;
+}
+
+#btn-proxima {
+    margin-top: 20px;
+    background-color: #3498db; /* Azul */
+    color: #fff;
+}
+
+#btn-proxima.oculto {
+    display: none;
+}
+
+/* Tela de Resultado e Ranking */
+.resumo-acertos, .resumo-pontos {
+    font-size: 1.4em;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.ranking-form {
+    margin: 30px 0;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-radius: 10px;
+}
+
+#input-nome {
+    padding: 10px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 60%;
+    margin-right: 10px;
+    color: #333;
+}
+
+#btn-salvar-ranking {
+    padding: 10px 20px;
+    font-size: 1em;
+    margin: 0;
+    background-color: #00b894;
+    color: #fff;
+}
+
+.ranking-container {
+    margin-top: 30px;
+    text-align: left;
+}
+
+#lista-ranking {
+    list-style-type: none;
+    padding: 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+#lista-ranking li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+}
+
+#lista-ranking li:last-child {
+    border-bottom: none;
+}

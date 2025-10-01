@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafio do Conhecimento - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <main class="container">
+        <h1>Desafio do Conhecimento</h1>
+
+        <section id="tela-inicial" class="tela ativo">
+            <p>Teste seu conhecimento em História, Geografia, Esportes e Música!</p>
+            <p class="aviso-nivel">Progressão: Fácil (10 perguntas) → Médio (10 perguntas) → Difícil (10 perguntas).</p>
+            <button id="btn-jogar">INICIAR DESAFIO</button>
+        </section>
+
+        <section id="tela-transicao" class="tela">
+            <h2 id="transicao-titulo"></h2>
+            <p id="transicao-mensagem"></p>
+            <p class="resumo-pontos">Pontuação atual: <span id="pontuacao-parcial">0</span> pontos.</p>
+            <button id="btn-proximo-nivel">Próximo Nível</button>
+        </section>
+
+        <section id="tela-quiz" class="tela">
+            <h2 id="quiz-titulo">Nível Atual: Fácil</h2>
+            <p id="progresso-pergunta">Pergunta 1/10</p>
+            <div class="pergunta-container">
+                <p id="texto-pergunta">Qual é a pergunta?</p>
+                <div id="opcoes-resposta" class="opcoes-resposta">
+                    </div>
+            </div>
+            <div id="feedback-container">
+                </div>
+            <button id="btn-proxima" class="oculto" disabled>Próxima Pergunta</button>
+        </section>
+
+        <section id="tela-resultado" class="tela">
+            <h2>🎉 Fim do Desafio!</h2>
+            <p class="resumo-acertos">Você acertou <span id="acertos-total">0</span> de 30 perguntas.</p>
+            <p class="resumo-pontos">Pontuação total: <span id="pontuacao-final">0</span> pontos.</p>
+
+            <div class="ranking-form">
+                <h3>Entre para o Ranking</h3>
+                <input type="text" id="input-nome" placeholder="Digite seu nome (máx. 10 caracteres)" maxlength="10">
+                <button id="btn-salvar-ranking">Salvar Pontuação</button>
+            </div>
+
+            <button id="btn-jogar-novamente">Jogar Novamente</button>
+
+            <div class="ranking-container">
+                <h3>🏆 Ranking Temporário</h3>
+                <ol id="lista-ranking">
+                    <li>Nenhum dado salvo ainda.</li>
+                </ol>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
