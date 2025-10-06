@@ -7,7 +7,9 @@
 }
 
 body {
-    background: linear-gradient(135deg, #4e54c8, #8f94fb); /* Azul/Roxo vibrante */
+    background: linear-gradient(-45deg, #4e54c8, #8f94fb, #9b59b6, #3498db);
+    background-size: 400% 400%; /* Permite a animação fluida do gradiente */
+    animation: gradientAnimation 15s ease infinite; /* 15 segundos de animação suave */
     color: #fff;
     min-height: 100vh;
     display: flex;
@@ -16,12 +18,21 @@ body {
     padding: 20px;
 }
 
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 /* Containers e Layout */
 .container {
     background-color: rgba(0, 0, 0, 0.4);
     padding: 30px 40px;
     border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    /* Efeito Neumórfico Suave */
+    box-shadow: 
+        10px 10px 20px rgba(0, 0, 0, 0.4),
+        -5px -5px 10px rgba(255, 255, 255, 0.1); 
     max-width: 600px;
     width: 100%;
     text-align: center;
@@ -55,6 +66,27 @@ h2 {
     to { opacity: 1; transform: translateY(0); }
 }
 
+/* --- ESTILOS PARA A LOGO (Novo Bloco) --- */
+#logo-container {
+    position: fixed; 
+    top: 20px;
+    left: 20px; 
+    z-index: 1000;
+    opacity: 0.9;
+}
+
+#logo-container img {
+    height: 121px; /* Tamanho da logo ajustável */
+    width: auto;
+    filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.5)); 
+    transition: transform 0.3s ease-in-out;
+}
+
+#logo-container img:hover {
+    transform: scale(1.05); 
+}
+/* ------------------------------------- */
+
 /* Botões Gerais */
 button {
     background-color: #f7d794; /* Amarelo */
@@ -66,8 +98,11 @@ button {
     font-size: 1.1em;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.3s, transform 0.1s;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.3s, transform 0.1s, box-shadow 0.1s;
+    /* Box Shadow do Botão */
+    box-shadow: 
+        3px 3px 5px rgba(0, 0, 0, 0.2),
+        -3px -3px 5px rgba(255, 255, 255, 0.1);
 }
 
 button:hover {
@@ -77,12 +112,22 @@ button:hover {
 
 button:active {
     transform: translateY(0);
+    /* Efeito "pressionado" */
+    box-shadow: 
+        inset 3px 3px 5px rgba(0, 0, 0, 0.5), 
+        inset -3px -3px 5px rgba(255, 255, 255, 0.05);
 }
 
 button:disabled {
     background-color: #ccc;
     cursor: not-allowed;
     box-shadow: none;
+}
+
+button:focus {
+    outline: none;
+    border: 3px solid #00b894; /* Borda verde de foco */
+    transform: scale(1.02);
 }
 
 /* Botão Principal - Jogar / Próximo Nível */
@@ -98,15 +143,14 @@ button:disabled {
     background-color: #00d3a6;
 }
 
-/* Tela Inicial */
+/* Tela Inicial e Transição */
 .aviso-nivel {
     font-style: italic;
     margin-bottom: 20px;
     color: #ccc;
 }
 
-
-/* Tela de Quiz e Transição */
+/* Tela de Quiz */
 #progresso-pergunta {
     font-size: 1.1em;
     margin-bottom: 10px;
@@ -131,6 +175,12 @@ button:disabled {
 }
 
 /* Feedback Visual (Acerto/Erro) */
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-5px); }
+    40%, 80% { transform: translateX(5px); }
+}
+
 .resposta-correta {
     background-color: #27ae60 !important; /* Verde */
     color: #fff !important;
@@ -139,6 +189,7 @@ button:disabled {
 .resposta-errada {
     background-color: #c0392b !important; /* Vermelho */
     color: #fff !important;
+    animation: shake 0.3s ease-in-out; /* Efeito de tremor */
 }
 
 #feedback-container {
