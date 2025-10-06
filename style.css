@@ -262,3 +262,68 @@ button:focus {
 #lista-ranking li:last-child {
     border-bottom: none;
 }
+/* --- HORIZONTE TEMÁTICO (Ajustado: Mais Alto e Imagens Maiores) --- */
+
+.horizonte-tematico {
+    position: fixed;
+    bottom: -61px;
+    left: 0;
+    width: 100%;
+    /* AUMENTAMOS A ALTURA DRÁSTICAMENTE (Era 250px) para acomodar a Torre inteira */
+    height: 1000px; 
+    pointer-events: none;
+    z-index: 10; 
+    overflow: hidden; 
+}
+
+.horizonte-tematico img {
+    position: absolute;
+    /* Colocamos no 0 para garantir que a base da imagem toque o rodapé da tela */
+    bottom: 0; 
+    
+    /* Filtros para criar a silhueta branca */
+    filter: 
+        grayscale(100%)       
+        brightness(150%)      
+        opacity(0.21)         
+        drop-shadow(0 0 8px rgba(0, 0, 0, 0.6));
+    
+    transition: transform 0.5s ease;
+}
+
+/* 1. Montanha: Grande e Completa à esquerda */
+.horizonte-tematico .montanha {
+    left: -10px; /* Movemos mais para a esquerda para ter um visual mais amplo */
+    /* AUMENTAMOS O TAMANHO (Era 600px) para preencher a tela */
+    width: 550px; 
+    height: auto;
+}
+
+/* 2. Torre Eiffel: Completa e Alta à direita */
+.horizonte-tematico .torre-eiffel {
+    right: -50px;
+    /* AUMENTAMOS O TAMANHO (Era 250px) */
+    width: 1000px; 
+    height: auto;
+}
+/* Estilo para o Botão Secundário (Ver Ranking) */
+#btn-ver-ranking {
+    background-color: #4e54c8; /* Cor roxa/azul escura */
+    color: #fff;
+    border: 1px solid #8f94fb;
+    padding: 10px 25px;
+    font-size: 1em;
+}
+
+#btn-ver-ranking:hover {
+    background-color: #6a70e3;
+    transform: translateY(-1px);
+}
+
+#btn-ver-ranking:active {
+    /* Mantém o estilo de pressionado */
+    transform: translateY(0);
+    box-shadow: 
+        inset 3px 3px 5px rgba(0, 0, 0, 0.5), 
+        inset -3px -3px 5px rgba(255, 255, 255, 0.05);
+}

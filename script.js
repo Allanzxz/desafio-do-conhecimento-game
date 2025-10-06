@@ -61,6 +61,10 @@ let estadoJogo = {
 const $telas = document.querySelectorAll('.tela');
 const $btnJogar = document.getElementById('btn-jogar');
 
+
+// NOVO: Botão Ver Ranking
+const $btnVerRanking = document.getElementById('btn-ver-ranking'); 
+
 // Tela de Transição
 const $telaTransicao = document.getElementById('tela-transicao');
 const $transicaoTitulo = document.getElementById('transicao-titulo');
@@ -299,6 +303,14 @@ document.addEventListener('DOMContentLoaded', () => {
     $btnJogar.addEventListener('click', () => {
         iniciarNivel(); // Começa no nível 'facil'
     });
+
+     
+    // NOVO: Evento do botão Ver Ranking
+    $btnVerRanking.addEventListener('click', () => {
+        renderizarRanking(); // Garante que o ranking esteja atualizado
+        mudarTela('tela-resultado'); // Leva o usuário diretamente para a tela de resultados/ranking
+    });
+
 
     // 2. Evento do botão Próxima Pergunta
     $btnProxima.addEventListener('click', () => {
